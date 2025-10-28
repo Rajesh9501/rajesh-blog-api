@@ -1,0 +1,55 @@
+### 🌟 Register Author
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Author",
+  "lastName": "One",
+  "email": "author@example.com",
+  "password": "AuthorPass123"
+}
+
+### 🔐 Login Author
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "author@example.com",
+  "password": "AuthorPass123"
+}
+
+### 🧾 Create a New Blog Post
+# 👉 After logging in, copy the accessToken from the response below and paste it in place of <your-token>
+POST http://localhost:5000/api/posts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MDA3ZjE3NmRmZjI4MjZkYzZjZDM1MiIsImlhdCI6MTc2MTY0MDIxNSwiZXhwIjoxNzYxNjQxMTE1fQ.YKv91vQLL4ZSPvySjVjw5ECV-MgLmgKk6KAjMJZsawo
+Content-Type: application/json
+
+{
+  "title": "My First Blog Post",
+  "content": "Hello world! This is my first post created from VS Code REST Client.",
+  "tags": ["intro", "first"]
+}
+
+### 📚 Get All Blog Posts
+GET http://localhost:5000/api/posts
+
+### 📖 Get a Single Blog Post by ID
+# 👉 Replace <postId> with the _id value from a post in your list
+GET http://localhost:5000/api/posts/<postId>
+
+### ✏️ Update a Blog Post
+# 👉 Replace <postId> and <your-token> with real values
+PUT http://localhost:5000/api/posts/<postId>
+Authorization: Bearer <your-token>
+Content-Type: application/json
+
+{
+  "title": "Updated Blog Post Title",
+  "content": "Updated content from VS Code!",
+  "tags": ["update", "blog"]
+}
+
+### ❌ Delete a Blog Post
+# 👉 Replace <postId> and <your-token> with real values
+DELETE http://localhost:5000/api/posts/<postId>
+Authorization: Bearer <your-token>

@@ -1,0 +1,32 @@
+{
+  "info": {
+    "name": "Blog API - Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register Author",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"firstName\": \"Author\", \"lastName\": \"One\", \"email\": \"author@example.com\", \"password\": \"AuthorPass123\"}"
+        },
+        "url": "{{baseURL}}/api/auth/register"
+      }
+    },
+    {
+      "name": "List Posts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseURL}}/api/posts"
+      }
+    }
+  ]
+}
